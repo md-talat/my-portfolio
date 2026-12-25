@@ -1,0 +1,1 @@
+CREATE TABLE IF NOT EXISTS posts(id INTEGER PRIMARY KEY,title TEXT,category TEXT,cover TEXT,body TEXT,text TEXT,created INTEGER);

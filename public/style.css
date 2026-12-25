@@ -1,0 +1,611 @@
+/* ===== Colors and basic settings ===== */
+:root {
+  --o: #ff5400;
+  --bg: #1e1e1e;
+  --c: #2c2c2c;
+  --t: #a3a3a3;
+  color-scheme: dark;
+}
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+html {
+  scroll-behavior: smooth;
+}
+body {
+  background: var(--bg);
+  color: var(--t);
+  font:
+    16px/1.6 "Open Sans",
+    sans-serif;
+}
+a {
+  color: inherit;
+  text-decoration: none;
+}
+img {
+  max-width: 100%;
+}
+
+/* ===== Top bar and navigation ===== */
+header {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 5;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 18px 4%;
+  background: var(--c);
+  box-shadow: 0 8px 30px #000a;
+}
+.logo {
+  width: 74px;
+  display: block;
+}
+nav {
+  display: flex;
+  gap: 30px;
+}
+nav a {
+  position: relative;
+  transition: color 0.3s;
+}
+nav a:hover,
+nav a.on {
+  color: #fff;
+}
+nav a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -6px;
+  height: 2px;
+  background: var(--o);
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 0.3s;
+}
+nav a:hover::after,
+nav a.on::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+#menu {
+  display: none;
+  background: none;
+  border: 0;
+  color: #fff;
+  font-size: 28px;
+}
+
+/* ===== Buttons ===== */
+.btn {
+  display: inline-block;
+  padding: 11px 34px;
+  border: 2px solid var(--o);
+  border-radius: 0 20px;
+  color: #fff;
+  font: inherit;
+  font-size: 15px;
+  cursor: pointer;
+  background: linear-gradient(var(--o), var(--o)) left/0 100% no-repeat;
+  transition: background-size 0.3s;
+  box-shadow: 0 0 18px #0008;
+  margin: 4px;
+}
+.btn:hover,
+[data-f].solid {
+  background-size: 100% 100%;
+}
+
+/* ===== Sections and home ===== */
+section {
+  min-height: 60vh;
+  padding: 120px 7% 40px;
+}
+.split {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 40px;
+}
+#home {
+  min-height: 100vh;
+}
+h1 {
+  color: #fff;
+  font-size: clamp(34px, 4.6vw, 66px);
+  line-height: 1.2;
+}
+h2 {
+  font-size: clamp(28px, 3.4vw, 48px);
+}
+.grad {
+  background: linear-gradient(90deg, #d24500, var(--o), #ffa640, #c44000);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  width: fit-content;
+}
+h3 {
+  font-size: 44px;
+  margin: auto;
+}
+.sub {
+  text-align: center;
+  margin: 8px 0 60px;
+}
+h4 {
+  color: var(--o);
+  font-size: 21px;
+  margin: 14px 0;
+}
+.hero {
+  width: min(560px, 100%);
+  aspect-ratio: 1;
+  position: relative;
+}
+.hero img {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  filter: drop-shadow(10px 0 14px #0009);
+}
+
+/* ===== Service cards ===== */
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 70px 50px;
+}
+article {
+  background: var(--c);
+  border-radius: 20px;
+  padding: 28px;
+  text-align: center;
+  box-shadow: 0 0 30px #0008;
+}
+article i {
+  display: grid;
+  place-items: center;
+  width: 80px;
+  height: 80px;
+  margin: -68px auto 0;
+  border-radius: 50%;
+  border: 2px solid var(--o);
+  background: var(--c);
+  color: var(--o);
+  font-style: normal;
+  font-weight: 700;
+}
+
+/* ===== About me ===== */
+#about .split > img {
+  width: 38%;
+}
+.hand {
+  font-family: Handlee, cursive;
+  text-align: justify;
+  margin-bottom: 30px;
+  font-size: clamp(1rem, 2.5vw, 1.5rem);
+}
+
+/* ===== Skill circles ===== */
+#rings {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-around;
+  gap: 30px;
+  text-align: center;
+}
+.ring {
+  width: 110px;
+  height: 110px;
+  border-radius: 50%;
+  background: conic-gradient(var(--o) calc(var(--p) * 1%), #444 0);
+  display: grid;
+  place-items: center;
+  margin: auto;
+}
+.ring b {
+  width: 92px;
+  height: 92px;
+  border-radius: 50%;
+  background: var(--bg);
+  display: grid;
+  place-items: center;
+  color: #fff;
+}
+#rings strong {
+  display: block;
+  color: var(--o);
+  font-size: 28px;
+}
+
+/* ===== Content page: sidebar and articles ===== */
+.blog {
+  display: grid;
+  grid-template-columns: 320px 1fr;
+  gap: 50px;
+  align-items: start;
+}
+aside {
+  background: var(--c);
+  border-radius: 28px;
+  padding: 28px;
+}
+input,
+#body {
+  width: 100%;
+  background: var(--bg);
+  color: #eee;
+  border: 1px solid #555;
+  border-radius: 22px;
+  padding: 11px 18px;
+  font: inherit;
+  margin-bottom: 10px;
+}
+.scroll {
+  max-height: 180px;
+  overflow-y: auto;
+}
+.scroll button {
+  display: block;
+  width: 100%;
+  text-align: left;
+  background: none;
+  border: 0;
+  color: var(--t);
+  padding: 6px 10px;
+  cursor: pointer;
+  border-radius: 8px;
+}
+.scroll button:hover,
+.scroll .on {
+  background: var(--o);
+  color: #fff;
+}
+.post {
+  display: grid;
+  grid-template-columns: 45% 1fr;
+  gap: 22px;
+  align-items: center;
+  margin-bottom: 36px;
+  cursor: pointer;
+}
+.post img,
+.post .ph {
+  width: 100%;
+  aspect-ratio: 16/9;
+  object-fit: cover;
+  border-radius: 14px;
+  background: var(--c);
+}
+.post h4 {
+  color: #fff;
+}
+.mini {
+  grid-template-columns: 90px 1fr;
+  gap: 12px;
+  margin-bottom: 14px;
+  font-size: 13px;
+}
+
+/* ===== Article editor and reader ===== */
+dialog {
+  margin: auto;
+  width: min(860px, 96vw);
+  max-height: 92vh;
+  padding: 24px;
+  background: var(--c);
+  color: #ddd;
+  border: 1px solid var(--o);
+  border-radius: 18px;
+}
+dialog::backdrop {
+  background: #000b;
+}
+#tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin: 10px 0;
+}
+#tools button {
+  background: var(--bg);
+  color: #fff;
+  border: 1px solid #555;
+  border-radius: 6px;
+  padding: 4px 10px;
+  cursor: pointer;
+}
+#body {
+  min-height: 260px;
+  border-radius: 12px;
+}
+#body ul,
+#body ol,
+#rbody ul,
+#rbody ol {
+  padding-left: 28px;
+}
+#rbody {
+  margin: 20px 0;
+  overflow-wrap: anywhere;
+}
+#rbody a {
+  color: var(--o);
+}
+#rimg {
+  width: 100%;
+  border-radius: 12px;
+}
+
+/* ===== Fade animation ===== */
+.fade {
+  opacity: 0;
+  transform: translateY(30px);
+  transition:
+    opacity 0.9s,
+    transform 0.9s;
+}
+.fade.show {
+  opacity: 1;
+  transform: none;
+}
+
+/* ===== Phone and tablet ===== */
+@media (max-width: 950px) {
+  #menu {
+    display: block;
+  }
+  .hire {
+    display: none;
+  }
+  nav {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background: var(--c);
+    flex-direction: column;
+    align-items: center;
+    padding: 20px;
+  }
+  header.open nav {
+    display: flex;
+  }
+  .split,
+  #about .split {
+    flex-direction: column;
+  }
+  #about .split > img {
+    width: 80%;
+  }
+  .blog {
+    grid-template-columns: 1fr;
+  }
+  .post {
+    grid-template-columns: 1fr;
+  }
+  .mini {
+    grid-template-columns: 90px 1fr;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ===== Home boxes ===== */
+.stats {
+  display: flex;
+  gap: 14px;
+  margin-top: 30px;
+  flex-wrap: wrap;
+}
+.stats div {
+  background: var(--c);
+  border-radius: 14px;
+  padding: 14px 22px;
+  font-size: 13px;
+}
+.stats b {
+  display: block;
+  color: var(--o);
+  font-size: 24px;
+}
+.three {
+  grid-template-columns: repeat(3, 1fr);
+}
+.three article {
+  transition:
+    transform 0.3s,
+    box-shadow 0.3s;
+}
+.three article:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 0 0 1px var(--o);
+}
+
+/* ===== Portfolio ===== */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+figure {
+  background: var(--c);
+  border-radius: 14px;
+  padding: 10px;
+}
+figure[hidden] {
+  display: none;
+}
+figure > div {
+  aspect-ratio: 4/3;
+  display: grid;
+  place-items: center;
+  border-radius: 10px;
+  background: #181818;
+  color: var(--o);
+}
+figcaption {
+  display: flex;
+  justify-content: space-between;
+  padding: 10px 4px 2px;
+  color: #fff;
+}
+figcaption span {
+  color: var(--t);
+}
+
+/* ===== Contact form ===== */
+#mail {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  max-width: 760px;
+  margin: auto;
+}
+.wide {
+  grid-column: 1/-1;
+}
+#mail .btn {
+  justify-self: end;
+  grid-column: 2;
+}
+textarea {
+  background: var(--c);
+  color: #eee;
+  border: 1px solid #444;
+  border-radius: 12px;
+  padding: 12px 18px;
+  font: inherit;
+}
+#mail input {
+  background: var(--c);
+  border-radius: 12px;
+  margin: 0;
+}
+
+/* ===== Content page: top bar ===== */
+.pill {
+  inset: 20px 24px auto;
+  border-radius: 30px;
+}
+.pill > div {
+  flex: 1;
+  display: flex;
+  gap: 22px;
+}
+.pill > div:last-child {
+  justify-content: flex-end;
+}
+.pill a.on {
+  color: var(--o);
+}
+.title {
+  text-align: center;
+  margin: 50px 0 70px;
+}
+#content {
+  padding: 120px 2% 40px;
+}
+#content .blog {
+  grid-template-columns: minmax(0, 420px) 1fr;
+  gap: 6%;
+}
+#content .post h4 {
+  font-size: 24px;
+}
+@media (max-width: 950px) {
+  .three,
+  .grid {
+    grid-template-columns: 1fr 1fr;
+  }
+  #content .blog {
+    grid-template-columns: 1fr;
+  }
+  .pill {
+    inset: 8px 8px auto;
+    padding: 12px;
+  }
+  .pill > div {
+    gap: 12px;
+  }
+  .pill .logo {
+    width: 50px;
+  }
+  .pill .btn {
+    padding: 6px 10px;
+    font-size: 13px;
+  }
+}
+@media (max-width: 600px) {
+  .three,
+  .grid,
+  #mail {
+    grid-template-columns: 1fr;
+  }
+  #mail > * {
+    grid-column: 1 !important;
+  }
+}
+
+/* ===== Later adjustments ===== */
+.social {
+  margin: 18px 0 30px;
+}
+@media (max-width: 600px) {
+  .tabs {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .tabs .btn {
+    width: 100%;
+    margin: 0;
+  }
+}
+.actions {
+  display: flex;
+  gap: 6px;
+}
+@media (max-width: 950px) {
+  #menu {
+    order: 3;
+  }
+  .actions {
+    margin-left: auto;
+    margin-right: 12px;
+  }
+  .actions .btn {
+    padding: 7px 18px;
+  }
+}
+
+/* ===== Logos inside skill circles ===== */
+.ring img {
+  width: 50px;
+  height: 50px;
+  object-fit: contain;
+}
+
+/* ===== Portfolio pictures ===== */
+figure img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: contain;
+  border-radius: 10px;
+  background: #181818;
+}

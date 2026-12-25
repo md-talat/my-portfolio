@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Content · Mushfiq Alam Talat</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&family=Handlee&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header class="pill">
+      <div>
+        <a href="index.html">Home</a>
+        <a href="content.html" class="on">Content</a>
+      </div>
+      <a href="index.html">
+        <img src="assets/logo.png" alt="MT" class="logo" />
+      </a>
+      <div><button class="btn" id="new">New Article</button></div>
+    </header>
+    <section id="content">
+      <div class="fade">
+        <h1 class="title">Articles and Research</h1>
+        <div class="blog">
+          <aside>
+            <input id="q" type="search" placeholder="Search articles" />
+            <h4>Recent Posts</h4>
+            <div id="recent"></div>
+            <h4>Categories</h4>
+            <input id="cq" placeholder="Find a category" />
+            <div id="cats" class="scroll"></div>
+          </aside>
+          <div id="posts"></div>
+        </div>
+      </div>
+    </section>
+    <dialog id="editor">
+      <input id="title" placeholder="Article title" />
+      <label>
+        Cover photo
+        <input id="cover" type="file" accept="image/*" />
+      </label>
+      <input id="pick" placeholder="Search or type a new category" />
+      <div id="picks" class="scroll"></div>
+      <div id="tools"></div>
+      <div id="body" contenteditable="true"></div>
+      <button class="btn solid" id="post">Post</button>
+      <button class="btn" data-close>Cancel</button>
+    </dialog>
+    <dialog id="reader">
+      <img id="rimg" alt="" />
+      <h3 id="rtitle"></h3>
+      <small id="rmeta"></small>
+      <div id="rbody"></div>
+      <button class="btn" id="edit">Edit</button>
+      <button class="btn" id="del">Delete</button>
+      <button class="btn" data-close>Close</button>
+    </dialog>
+    <script src="main.js"></script>
+    <script src="content.js"></script>
+  </body>
+</html>
